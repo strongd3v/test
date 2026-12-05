@@ -12,7 +12,6 @@
 use core::cmp::Ord;
 use core::hash::Hash;
 use core::ops::{Add, Range, RangeInclusive, RangeTo, RangeToInclusive};
-use core::usize;
 
 use crate::std_facade::{
     fmt, BTreeMap, BTreeSet, BinaryHeap, LinkedList, Vec, VecDeque,

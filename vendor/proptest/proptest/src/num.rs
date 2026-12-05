@@ -185,10 +185,10 @@ macro_rules! numeric_api {
                     $crate::num::$incl::<$sample_typ>(
                         runner,
                         self.start.into(),
-                        ::core::$typ::MAX.into(),
+                        $typ::MAX.into(),
                     )
                     .into(),
-                    ::core::$typ::MAX,
+                    $typ::MAX,
                 ))
             }
         }
@@ -199,10 +199,10 @@ macro_rules! numeric_api {
 
             fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
                 Ok(BinarySearch::new_clamped(
-                    ::core::$typ::MIN,
+                    $typ::MIN,
                     $crate::num::$uniform::<$sample_typ>(
                         runner,
-                        ::core::$typ::MIN.into(),
+                        $typ::MIN.into(),
                         self.end.into(),
                     )
                     .into(),
@@ -217,10 +217,10 @@ macro_rules! numeric_api {
 
             fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
                 Ok(BinarySearch::new_clamped(
-                    ::core::$typ::MIN,
+                    $typ::MIN,
                     $crate::num::$incl::<$sample_typ>(
                         runner,
-                        ::core::$typ::MIN.into(),
+                        $typ::MIN.into(),
                         self.end.into(),
                     )
                     .into(),
@@ -718,7 +718,7 @@ macro_rules! float_any {
                 // signalling bit. Assume the `NAN` constant is a quiet NaN as
                 // interpreted by the hardware and generate values based on
                 // that.
-                let quiet_or = ::core::$typ::NAN.to_bits() &
+                let quiet_or = $typ::NAN.to_bits() &
                     (<$typ as FloatLayout>::EXP_MASK | (<$typ as FloatLayout>::EXP_MASK >> 1));
                 let signaling_or = (quiet_or ^ (<$typ as FloatLayout>::EXP_MASK >> 1)) |
                     <$typ as FloatLayout>::EXP_MASK;

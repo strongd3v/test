@@ -17,7 +17,6 @@ use crate::std_facade::{Arc, Cow, Vec};
 use core::fmt;
 use core::mem;
 use core::ops::Range;
-use core::u64;
 
 use rand::Rng;
 

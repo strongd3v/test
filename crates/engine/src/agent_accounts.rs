@@ -3747,6 +3747,7 @@ fn codex_plan(plan: Option<&str>) -> Option<String> {
 /// primary (~18_000s) with a weekly secondary (604_800s). A bare "> 1 day =
 /// week" rule mislabeled the monthly window "Week"; thresholds in seconds
 /// leave the middle gaps to the nearest label rather than guessing a plan.
+#[cfg(test)]
 fn codex_window_label(span_seconds: i64) -> &'static str {
     space_proto::plan_usage::codex_window_label(span_seconds)
 }
@@ -4150,21 +4151,6 @@ fn short_duration(ms: i64) -> String {
     } else {
         format!("{}h", (secs + 3599) / 3600)
     }
-}
-
-/// A usage reply from `harness`'s plan endpoint (Claude's `/api/oauth/usage`,
-/// Codex's `/wham/usage`) as windows and the live plan label — for logins
-/// whose usage is read elsewhere (Cloud's, by the vault).
-pub(crate) fn usage_windows_from_reply(
-    harness: HarnessId,
-    body: &serde_json::Value,
-) -> Option<(Vec<AgentUsageWindow>, Option<String>)> {
-    let snapshot = match harness {
-        HarnessId::ClaudeCode => claude_usage_windows(body),
-        HarnessId::Codex => codex_usage_snapshot(body),
-        _ => None,
-    }?;
-    Some((snapshot.windows, snapshot.plan_label))
 }
 
 /// Codex `/wham/usage`: primary/secondary windows + the live plan.
@@ -4664,6 +4650,7 @@ fn pkce_pair() -> (String, String) {
 /// device: never a privileged port, and only the one its authorize `url`
 /// actually redirects to — a buggy or hostile peer can't make us bind (and
 /// receive local traffic on) an arbitrary loopback port.
+#[cfg(test)]
 pub(crate) fn tunnel_port_allowed(port: u16, url: Option<&str>) -> bool {
     port >= 1024
         && url
@@ -6243,6 +6230,7 @@ mod login_tests {
     }
 
     /// [`poll_until_settled`] with room for a spawned CLI's own timing.
+    #[cfg(unix)]
     async fn poll_until_settled_slowly(accounts: &AgentAccounts, login_id: &str) -> AgentLoginPoll {
         for _ in 0..200 {
             let poll = accounts.poll_login(login_id).await.unwrap();
@@ -6254,6 +6242,7 @@ mod login_tests {
         panic!("login never settled");
     }
 
+    #[cfg(unix)]
     fn no_sign_in_homes_left(root: &Path) -> bool {
         std::fs::read_dir(config(root).root_dir())
             .map(|entries| {

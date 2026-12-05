@@ -17,7 +17,7 @@ use space_doc::{
     SessionCommandPayload, SessionMessageEntry, TranscriptFrame, apply_transcript_frame,
 };
 use space_proto::{
-    Chat, Device, HarnessId, Model, ReasoningLevel, Session, SessionStatus, Space as ProtoSpace,
+    Chat, HarnessId, Model, ReasoningLevel, Session, SessionStatus, Space as ProtoSpace,
     SteeringMode,
 };
 use space_rpc::{RpcClient, RpcError, RpcSubscription, connect_ipc, methods};

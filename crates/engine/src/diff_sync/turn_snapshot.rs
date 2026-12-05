@@ -639,8 +639,10 @@ mod tests {
 
     use super::{
         MAX_UNTRACKED_BYTES, MAX_UNTRACKED_FILE_BYTES, MAX_UNTRACKED_FILES, STORE_DIR,
-        TreeSnapshot, alternates_value, remove_other_runs, run_id, snapshot_tree,
+        TreeSnapshot, remove_other_runs, run_id, snapshot_tree,
     };
+    #[cfg(not(windows))]
+    use super::alternates_value;
     use crate::repos::Repos;
 
     async fn git(cwd: &Path, args: &[&str]) {

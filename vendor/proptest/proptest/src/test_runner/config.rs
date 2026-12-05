@@ -8,7 +8,7 @@
 // except according to those terms.
 
 use crate::std_facade::Box;
-use core::{fmt, str, u32};
+use core::{fmt, str};
 
 use crate::test_runner::result_cache::{noop_result_cache, ResultCache};
 use crate::test_runner::rng::RngAlgorithm;
@@ -220,7 +220,7 @@ impl fmt::Display for RngSeed {
 }
 
 /// Configuration for how a proptest test should be run.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug)]
 pub struct Config {
     /// The number of successful test cases that must execute for the test as a
     /// whole to pass.
@@ -437,6 +437,42 @@ pub struct Config {
     // Needs to be public so FRU syntax can be used.
     #[doc(hidden)]
     pub _non_exhaustive: (),
+}
+
+impl PartialEq for Config {
+    fn eq(&self, other: &Self) -> bool {
+        let base = self.cases == other.cases
+            && self.max_local_rejects == other.max_local_rejects
+            && self.max_global_rejects == other.max_global_rejects
+            && self.max_flat_map_regens == other.max_flat_map_regens
+            && self.source_file == other.source_file
+            && self.test_name == other.test_name
+            && self.max_shrink_iters == other.max_shrink_iters
+            && self.max_default_size_range == other.max_default_size_range
+            && core::ptr::fn_addr_eq(self.result_cache, other.result_cache)
+            && self.rng_algorithm == other.rng_algorithm;
+        #[cfg(feature = "fork")]
+        let base = base && self.fork == other.fork;
+        #[cfg(feature = "timeout")]
+        let base = base && self.timeout == other.timeout;
+        #[cfg(feature = "std")]
+        let base = base && self.max_shrink_time == other.max_shrink_time;
+        #[cfg(feature = "std")]
+        let base = base && self.verbose == other.verbose;
+        // Compare the persistence strategies by value (the trait delegates to
+        // each implementation's `eq`), as the derived `PartialEq` did; pointer
+        // identity would make two independently built default configs unequal.
+        let base = base && match (&self.failure_persistence, &other.failure_persistence) {
+            (None, None) => true,
+            (Some(a), Some(b)) => a.as_ref() == b.as_ref(),
+            _ => false,
+        };
+        base && match (&self.rng_seed, &other.rng_seed) {
+            (RngSeed::Random, RngSeed::Random) => true,
+            (RngSeed::Fixed(a), RngSeed::Fixed(b)) => a == b,
+            _ => false,
+        }
+    }
 }
 
 impl Config {

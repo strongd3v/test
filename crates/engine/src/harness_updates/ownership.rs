@@ -329,8 +329,10 @@ fn find_program(name: &str, near: &[PathBuf]) -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(unix)]
     use super::*;
 
+    #[cfg(unix)]
     const CLAUDE: &str = "@anthropic-ai/claude-code";
 
     #[cfg(unix)]

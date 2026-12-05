@@ -9,7 +9,6 @@
 
 use crate::std_facade::{fmt, Arc, Vec};
 use core::cmp::{max, min};
-use core::u32;
 
 #[cfg(not(feature = "std"))]
 use num_traits::float::FloatCore;

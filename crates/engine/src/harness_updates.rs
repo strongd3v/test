@@ -228,7 +228,7 @@ struct CodexPackageManifest {
 /// Held for the complete standalone install so Space cannot race the Codex
 /// installer (which uses the same lock file) or another Space process.
 struct InstallFileLock {
-    file: File,
+    _file: File,
 }
 
 impl InstallFileLock {
@@ -262,7 +262,7 @@ impl InstallFileLock {
             }
         }
 
-        Ok(Self { file })
+        Ok(Self { _file: file })
     }
 }
 
@@ -2987,10 +2987,11 @@ fn prerelease_is_newer(latest: Option<&str>, installed: Option<&str>) -> bool {
 #[cfg(test)]
 mod tests {
     use super::{
-        LatestSource, activate_codex_release, codex_standalone_install, extract_latest_version,
-        extract_version, installed_version, opencode_release_package, provider,
-        validate_codex_package, version_is_newer,
+        LatestSource, extract_latest_version, extract_version, installed_version,
+        opencode_release_package, provider, version_is_newer,
     };
+    #[cfg(unix)]
+    use super::{activate_codex_release, codex_standalone_install, validate_codex_package};
     use std::path::PathBuf;
     use std::sync::Arc;
     use std::time::Duration;
@@ -3398,6 +3399,7 @@ esac
         assert_eq!(*watch.borrow(), coordinator.snapshot());
     }
 
+    #[cfg(unix)]
     async fn wait_for_phase(
         coordinator: &super::HarnessUpdateCoordinator,
         harness: HarnessId,

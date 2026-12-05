@@ -11,7 +11,6 @@
 
 use core::cmp;
 use core::ops::Range;
-use core::usize;
 
 multiplex_alloc!(::alloc::alloc, ::std::alloc);
 

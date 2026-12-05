@@ -1481,8 +1481,7 @@ mod test {
 
 #[cfg(all(feature = "fork", feature = "timeout", test))]
 mod timeout_tests {
-    use core::u32;
-    use std::thread;
+        use std::thread;
     use std::time::Duration;
 
     use super::*;

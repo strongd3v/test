@@ -886,6 +886,8 @@ mod tests {
             std::os::unix::fs::symlink(workspace.path(), &link).unwrap();
             paths.push(link.join("shot.png").to_string_lossy().into_owned());
         }
+        #[cfg(not(unix))]
+        let _ = &mut paths;
         for path in paths {
             let error = uploads
                 .read_chunk(&path, 0, &roots)
@@ -967,6 +969,8 @@ mod tests {
         ];
         // No link is followed, even one that stays inside; a FIFO is never
         // opened (it would block the read).
+        #[cfg(not(unix))]
+        let _ = &mut refused;
         #[cfg(unix)]
         {
             let link = |target: &Path, name: &str| {
@@ -1471,6 +1475,8 @@ mod generated_image_tests {
             std::os::unix::fs::symlink(outside.path(), &link).unwrap();
             paths.push(link);
         }
+        #[cfg(not(unix))]
+        let _ = &mut paths;
         for source in paths {
             assert!(
                 uploads

@@ -815,7 +815,7 @@ impl Server {
             .await
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, unix))]
     async fn spawn(
         exe: &std::path::Path,
         cwd: Option<&str>,

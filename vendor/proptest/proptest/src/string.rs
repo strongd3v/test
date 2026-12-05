@@ -14,7 +14,6 @@ use crate::std_facade::{Box, Cow, String, ToOwned, Vec};
 use core::fmt;
 use core::mem;
 use core::ops::RangeInclusive;
-use core::u32;
 
 use regex_syntax::hir::{self, Hir, HirKind::*, Repetition};
 use regex_syntax::{Error as ParseError, ParserBuilder};
